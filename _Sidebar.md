@@ -1,2 +1,1 @@
-Testar
-Testar igen
+[NotNet.Core](https://github.com/xeterixon/NotNet/wiki/NotNet.Core)
