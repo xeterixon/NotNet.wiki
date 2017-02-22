@@ -2,33 +2,6 @@
 
 Bells and whistles-less IoC-thingy.
 
-##Service location examples
-
-Register an interface with an implementing class
-
-`NotNet.Core.Container.Default.Register<ITest,Test>();`
-
-Resolve it...
-
-`var test = NotNet.Core.Container.Default.Resolve<ITest>();`
-
-
-Register a class as a singleton**
-
-`NotNet.Core.Container.Default.RegisterSingleton<Test>();`
-
-Resolve it...
-
-`var test = NotNet.Core.Container.Resolve<Test>();`
-
-Resolve it again and it will be the same instance.
-
-It is possible to to register and resolve multiple implementations for one interface. Resolve them with `ResolveAll<T>()`.
-Using `Resolve<T>()` for an interface with multiple implementations will resolve the implementation that was registered first.
-
-
-
-
 ##Basic constructor injection
 
 ```
