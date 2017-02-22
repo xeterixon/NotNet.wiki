@@ -1,1 +1,1 @@
-Welcome to the NotNet wiki!
+When time permits, I'l try to add some kind of information about the usage of [NotNet.Core](https://github.com/xeterixon/NotNet/tree/master/NotNet.Core) and [NotNet.Core.Forms](https://github.com/xeterixon/NotNet/tree/master/NotNet.Core.Forms) 
