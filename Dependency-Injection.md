@@ -1,18 +1,34 @@
-##Basic constructor injection
-Say we have a couple of classes where one is dependant on another
+##The basics
+Say we have a class implementing an interface and another class depending on an implementation of that interface.
 ```
 using NotNet.Core;
 public interface ITest{}
+
 public class Test1 : ITest{}
+
 public class Test2
 {
-	public Test2(ITest test){}
+	private ITest _test;
+
+	public Test2(ITest test){
+		_test = test;
+	}
 }
 ```
-
+Normally you will do something like this
 ```
 public static void Main(string[] args)
 {
+	var t2 = new Test2(new Test1());
+}
+```
+Nothing wrong with that, but you get a fairly hard coupling between Test2 and Test1. 
+
+Enter the dependency injector: 
+```
+public static void Main(string[] args)
+{
+	// Register the resolvable stuff
 	Container.Default.Register<ITest,Test1>();
 	Container.Default.Register<Test2>();
 	
@@ -22,6 +38,15 @@ public static void Main(string[] args)
 	
 }
 ```
+So how is this better? It's way more code than the first example...
+
+Ok, so say you do `var t = new Test2(new Test2);` 200 times in you large app. Unlikely perhaps, but bare with me... 
+Say now that you find and want to use a better implementation of `ITest`, the extremely well oiled class `Test3`. In that case you got to do a search for the usage of `Test1` and replace it with `Test3`.
+
+Using the service locator, you only got to do `Container.Default.Register<ITest,Test3>();` and you're set..
+
+
+
 It's possible to pass "non-resolvable" objects to the constructor as well.
 `Container.Default.Resolve<ISomeInterface>(arg);`
 
