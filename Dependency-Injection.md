@@ -29,8 +29,8 @@ Enter the dependency injector:
 public static void Main(string[] args)
 {
 	// Register the resolvable stuff
-	Container.Default.Register<ITest,Test1>();
-	Container.Default.Register<Test2>();
+	Container.Default.RegisterTransient<ITest,Test1>();
+	Container.Default.RegisterTransient<Test2>();
 	
 	// Create an instance of Test2. The constructor argument will 
 	// be resolved and injected
@@ -43,7 +43,7 @@ So how is this better? It's way more code than the first example...
 Ok, so say you do `var t = new Test2(new Test1());` 200 times in you large app. Unlikely perhaps, but bare with me... 
 Say now that you find and want to use a better implementation of `ITest`, the extremely well oiled class `Test3`. In that case you got to do a search for the usage of `Test1` and replace it with `Test3`.
 
-Using the service locator, you only got to do `Container.Default.Register<ITest,Test3>();` and you're set..
+Using the service locator, you only got to do `Container.Default.RegisterTransient<ITest,Test3>();` and you're set..
 
 
 
