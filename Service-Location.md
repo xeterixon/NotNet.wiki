@@ -1,9 +1,9 @@
-##Service location examples
+## Service location examples
 This service locator works more or less (probably less) the same as any other one. You register an object or interface somewhere in your code (usually in some bootstrap section of your app) and resolve the instance somewhere else when you need it.
 
 Register an interface with an implementing class
 
-`NotNet.Core.Container.Default.Register<ITest,Test>();`
+`NotNet.Core.Container.Default.RegisterTransient<ITest,Test>();`
 
 Resolve it...
 
