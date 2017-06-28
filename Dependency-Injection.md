@@ -1,4 +1,4 @@
-##The basics
+## The basics
 Say we have a class implementing an interface and another class depending on an implementation of that interface.
 ```
 using NotNet.Core;
@@ -52,10 +52,10 @@ It's possible to pass "non-resolvable" objects to the constructor as well.
 
 **Restriction:** The "non-resolvable" object(s) must be the last arguments in the constructor. Resolvable objects are injected first.
 
-##Notes
+## Notes
 
 * The container itself is resolvable as IContainer (it's not possible to roll your own container yet)
 
-##More
+## More
 
 Have a look in the test-project for more examples
