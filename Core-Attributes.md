@@ -23,7 +23,5 @@ So when you add a new class that you want to be resolvable, simply add the `[Aut
 
 If you want the auto registered type to be a singleton, do `[AutoRegister(ObjectLifecycle.Singleton)]`.
 
-If your class is a POCO (it does not implement any interface), do `[AutoRegister(ObjectDescription.Base)]`
-
 ## Notes
 Someone might argue that using the `[AutoRegister]` attribute will make your otherwise nice and clean POCOs dependant on NotNet.Core. This is naturally correct. Hence I will not force anyone to use it, but simply inform about it. I use it my self in the apps I do since I don't mind being dependant on my own stuff. Hmm, that sounded a bit meta....
