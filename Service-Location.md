@@ -10,7 +10,7 @@ Resolve it...
 `var test = NotNet.Core.Container.Default.Resolve<ITest>();`
 
 
-Register a class as a singleton**
+Register a class as a singleton
 
 `NotNet.Core.Container.Default.RegisterSingleton<Test>();`
 
