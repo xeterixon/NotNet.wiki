@@ -22,6 +22,8 @@ So when you add a new class that you want to be resolvable, simply add the `[Aut
 
 
 If you want the auto registered type to be a singleton, do `[AutoRegister(ObjectLifecycle.Singleton)]`.
+## Constructors
+When resolving the object, the constructor with the least amount of arguments are used by default. If you, for some reason, want to use another constructor, decorate it with `[PreferredConstructor]`.
 
 ## Notes
-Someone might argue that using the `[AutoRegister]` attribute will make your otherwise nice and clean POCOs dependant on NotNet.Core. This is naturally correct. Hence I will not force anyone to use it, but simply inform about it. I use it my self in the apps I do since I don't mind being dependant on my own stuff. Hmm, that sounded a bit meta....
+Someone might argue that using the any of the attributes will make your otherwise nice and clean POCOs dependant on NotNet.Core. This is naturally correct. Hence I will not force anyone to use it, but simply inform about it. I use it my self in the apps I develop since I don't mind being dependant on my own stuff. Hmm, that sounded a bit meta....
